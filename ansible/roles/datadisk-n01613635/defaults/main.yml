@@ -1,0 +1,16 @@
+# defaults file for datadisk-n01613635
+---
+disk_device: /dev/sdb   # Change if your data disk device is different
+partitions:
+    - number: 1
+      start: "0%"
+      size: "4GB"
+      fstype: xfs
+      mountpoint: /part1
+    - number: 2
+      start: "4GB"
+      end: "100%"
+      fstype: ext4
+      mountpoint: /part2
+
+

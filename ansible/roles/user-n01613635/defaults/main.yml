@@ -1,0 +1,10 @@
+# defaults file for user-n01613635
+---
+group_name: cloudadmins
+user_list:
+    - user100
+    - user200
+    - user300
+extra_groups: "cloudadmins,wheel"
+ssh_key_bits: 2048
+

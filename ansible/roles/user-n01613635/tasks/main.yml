@@ -1,0 +1,26 @@
+# tasks file for user-n01613635
+#
+---
+- name: Ensure group exists
+  group:
+    name: "{{ group_name }}"
+    state: present
+
+- name: Create user accounts with SSH keys
+  user:
+    name: "{{ item }}"
+    groups: "{{ extra_groups }}"
+    append: yes
+    generate_ssh_key: yes
+    ssh_key_bits: "{{ ssh_key_bits }}"
+    ssh_key_file: .ssh/id_rsa
+    ssh_key_passphrase: ""
+  loop: "{{ user_list }}"
+
+- name: Download private key for user100 from VM1
+  fetch:
+    src: "/home/user100/.ssh/id_rsa"
+    dest: "./user100_id_rsa"
+    flat: yes
+  when: inventory_hostname == groups['linux'][0]  # only from first Linux host (VM1)
+

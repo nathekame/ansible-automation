@@ -1,0 +1,12 @@
+# tasks file for roles/profile-n01613635
+#
+---
+- name: Append custom lines to /etc/profile
+  lineinfile:
+    path: /etc/profile
+    line: "{{ item }}"
+    state: present
+  loop:
+    - "#Test block added by Ansible……{{ ansible_user }}"
+    - "export TMOUT=1500"
+

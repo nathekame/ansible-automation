@@ -1,0 +1,12 @@
+# defaults file for webserver-n01613635
+---
+web_pkg: apache2          # Use httpd for RHEL/CentOS
+web_service: apache2      # Use httpd for RHEL/CentOS
+web_root: /var/www/html
+local_html_files:
+  - { src: vm1.html, dest: index.html, host: vm1 }
+  - { src: vm2.html, dest: index.html, host: vm2 }
+  - { src: vm3.html, dest: index.html, host: vm3 }
+
+
+

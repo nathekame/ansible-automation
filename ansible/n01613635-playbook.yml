@@ -1,0 +1,10 @@
+---
+- name: Run all roles on Linux hosts
+  hosts: linux
+  become: yes
+  roles:
+    - profile-n01613635
+    - user-n01613635
+    - datadisk-n01613635
+    - webserver-n01613635
+

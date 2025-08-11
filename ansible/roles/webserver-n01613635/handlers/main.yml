@@ -1,0 +1,9 @@
+# handlers file for webserver-n01613635
+---
+- name: Restart Apache
+  service:
+    name: "{{ web_service }}"
+    state: restarted
+
+
+

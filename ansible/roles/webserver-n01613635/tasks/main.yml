@@ -1,0 +1,35 @@
+# tasks file for webserver-n01613635
+
+---
+- name: Install Apache web server
+  package:
+    name: "{{ web_pkg }}"
+    state: present
+
+- name: Ensure Apache is enabled and started
+  service:
+    name: "{{ web_service }}"
+    state: started
+    enabled: yes
+
+- name: Create local HTML files with FQDN content (control node)
+  delegate_to: localhost
+  copy:
+    dest: "{{ item.src }}"
+    content: "{{ item.host }}"
+  loop: "{{ local_html_files }}"
+  run_once: true
+
+- name: Copy node-specific file to /var/www/html/index.html
+  copy:
+    src: "{{ item.src }}"
+    dest: "{{ web_root }}/{{ item.dest }}"
+    owner: root
+    group: root
+    mode: '0444'
+  when: inventory_hostname is search(item.host)
+  loop: "{{ local_html_files }}"
+  notify: Restart Apache
+
+
+
